@@ -1,0 +1,26 @@
+{
+  "name": "MathCalc Studio",
+  "short_name": "MathCalc",
+  "description": "Калькулятор с пошаговыми решениями, 2D/3D-графиками и 4 темами оформления",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6fa",
+  "theme_color": "#e64980",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

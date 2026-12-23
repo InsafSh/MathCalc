@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="anime">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#e64980" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MathCalc" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <title>MathCalc Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Фон для аниме-темы -->
+  <div id="animeBg" class="anime-bg"></div>
+  <div id="animeVeil" class="anime-veil"></div>
+
+  <!-- Слой с анимированной чиби-девочкой -->
+  <div id="mascotStage" class="mascot-stage" aria-hidden="true">
+    <canvas id="mascotParticles" class="mascot-particles"></canvas>
+    <div id="mascotBubble" class="mascot-bubble">Ура! Ты молодец! ♡</div>
+    <div id="mascotWrap" class="mascot-wrap">
+      <img id="mascotImg" src="assets/chibi_idle.png" alt="Маскот" draggable="false" />
+    </div>
+    <div id="mascotShadow" class="mascot-shadow"></div>
+    <button id="mascotBackBtn" class="mascot-back-btn" type="button">← Вернуться к расчётам</button>
+  </div>
+
+  <!-- Розовая метка на правом крае (тап / свайп / наведение) -->
+  <button id="edgeHandle" class="edge-handle" type="button" title="Показать чиби-помощницу">‹</button>
+
+  <!-- Основной слой приложения (плавно сдвигается вправо в аниме-теме) -->
+  <div id="appLayer" class="app-layer">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-icon">∑∫</div>
+        <span class="logo-text">MathCalc</span>
+      </div>
+
+      <nav class="chapter-seg" id="chapterTabs">
+        <button class="chapter-tab" data-ch="linalg" type="button">Линейная</button>
+        <button class="chapter-tab" data-ch="vectors" type="button">Векторы 3D</button>
+        <button class="chapter-tab active" data-ch="calc" type="button">Матанализ</button>
+        <button class="chapter-tab" data-ch="int" type="button">Интегралы</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="historyBtn" class="icon-btn" type="button" title="История">🕘</button>
+        <button id="refBtn" class="icon-btn" type="button" title="Справочник">📖</button>
+        <button id="wpBtn" class="icon-btn" type="button" title="Сменить аниме-фон">🖼</button>
+        <select id="themeSelect" class="theme-select" aria-label="Тема">
+          <option value="light">☀ Светлая</option>
+          <option value="dark">🌙 Тёмная</option>
+          <option value="neon">⚡ Неоновая</option>
+          <option value="anime" selected>🌸 Аниме</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="sub-ribbon" id="subRibbon"></div>
+
+    <main class="bento-grid">
+      <!-- Левая колонка -->
+      <div class="col-left">
+        <section class="card">
+          <div class="card-head">
+            <h2 id="taskTitle">Полное исследование функции</h2>
+            <span id="taskSection" class="muted">Приложения</span>
+          </div>
+          <div id="presetRow" class="preset-row"></div>
+          <div id="formFields" class="form-fields"></div>
+          <div id="keypad" class="keypad"></div>
+          <button id="solveBtn" class="solve-btn" type="button">▶ &nbsp;Решить</button>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Краткая сводка</h2>
+          </div>
+          <div id="kpiGrid" class="kpi-grid"></div>
+        </section>
+      </div>
+
+      <!-- Правая колонка -->
+      <div class="col-right">
+        <section id="plotCard" class="card">
+          <div class="card-head">
+            <h2 id="plotTitle">График функции</h2>
+            <div class="plot-controls">
+              <button id="zoomInBtn" class="mini-btn" type="button" title="Приблизить">＋</button>
+              <button id="zoomOutBtn" class="mini-btn" type="button" title="Отдалить">－</button>
+              <button id="resetPlotBtn" class="mini-btn" type="button" title="Сброс">⟲</button>
+              <button id="savePngBtn" class="mini-btn" type="button">PNG</button>
+            </div>
+          </div>
+          <div id="view3dRow" class="view3d-row hidden">
+            <button class="chip-btn" data-yaw="-0.75" data-pitch="0.45">Изометрия</button>
+            <button class="chip-btn" data-yaw="0" data-pitch="1.56">XY</button>
+            <button class="chip-btn" data-yaw="0" data-pitch="0">XZ</button>
+            <button class="chip-btn" data-yaw="-1.57" data-pitch="0">YZ</button>
+            <span class="muted">тяните пальцем для вращения</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="plotCanvas"></canvas>
+          </div>
+        </section>
+
+        <section class="card solution-card">
+          <div class="card-head">
+            <h2>Пошаговое решение</h2>
+            <div class="plot-controls">
+              <button id="copyBtn" class="mini-btn" type="button">Копировать</button>
+            </div>
+          </div>
+          <div id="solutionBody" class="solution-body"></div>
+        </section>
+      </div>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <!-- Модальное окно: Справочник / История -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 id="modalTitle">Справочник</h2>
+        <button id="modalCloseBtn" class="mini-btn" type="button">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="math_engine.js"></script>
+  <script src="plot_engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
