@@ -35,6 +35,7 @@
     wpIdx: Number(localStorage.getItem("mc_wp") || 0) % WALLPAPERS.length,
     chapter: "calc",
     taskId: "app_curve_study",
+    gameId: Games.LIST[0].id,
     lastResult: null,
     lastInput: null,
     plotZoom: 1.0,
@@ -73,20 +74,32 @@
 
   // ==================== Навигация по главам и задачам ====================
   function selectChapter(ch, loadFirst = true) {
+    const isGames = ch === "games";
+    if (isGames && state.chapter === "games") return; // keep the running game
     state.chapter = ch;
+    $("taskGrid").classList.toggle("hidden", isGames);
+    $("gamesGrid").classList.toggle("hidden", !isGames);
+    if (!isGames) Games.unmount();
     document.querySelectorAll(".chapter-tab").forEach((b) => b.classList.toggle("active", b.dataset.ch === ch));
     const ribbon = $("subRibbon");
     ribbon.innerHTML = "";
-    const tasks = MathEngine.TASKS.filter((t) => t.chapter === ch);
+    const tasks = isGames ? Games.LIST : MathEngine.TASKS.filter((t) => t.chapter === ch);
     for (const t of tasks) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "sub-chip" + (t.id === state.taskId ? " active" : "");
       btn.textContent = t.short;
-      btn.addEventListener("click", () => selectTask(t.id));
+      btn.addEventListener("click", () => (isGames ? selectGame(t.id) : selectTask(t.id)));
       ribbon.appendChild(btn);
     }
-    if (loadFirst && tasks.length) selectTask(tasks[0].id);
+    if (isGames) selectGame(state.gameId);
+    else if (loadFirst && tasks.length) selectTask(tasks[0].id);
+  }
+  function selectGame(gameId) {
+    state.gameId = gameId;
+    const game = Games.LIST.find((g) => g.id === gameId);
+    document.querySelectorAll(".sub-chip").forEach((b) => b.classList.toggle("active", b.textContent === game.short));
+    Games.mount(gameId, $("gamesGrid"), { toast: showToast });
   }
   document.querySelectorAll(".chapter-tab").forEach((btn) =>
     btn.addEventListener("click", () => selectChapter(btn.dataset.ch, true))
@@ -228,7 +241,7 @@
   function renderPlot() {
     const res = state.lastResult;
     const canvas = $("plotCanvas");
-    if (!res || !canvas) return;
+    if (!res || !canvas || state.chapter === "games") return; // the plot is hidden on the games tab
     if (res.plot3d) PlotEngine.draw3D(canvas, res.plot3d, state.theme, state.view3d);
     else if (res.plot2d) PlotEngine.draw2D(canvas, res.plot2d, state.theme, state.plotZoom);
   }

@@ -46,6 +46,7 @@
         <button class="chapter-tab" data-ch="vectors" type="button">Векторы 3D</button>
         <button class="chapter-tab active" data-ch="calc" type="button">Матанализ</button>
         <button class="chapter-tab" data-ch="int" type="button">Интегралы</button>
+        <button class="chapter-tab" data-ch="games" type="button">Игры</button>
       </nav>
 
       <div class="topbar-actions">
@@ -63,7 +64,7 @@
 
     <div class="sub-ribbon" id="subRibbon"></div>
 
-    <main class="bento-grid">
+    <main id="taskGrid" class="bento-grid">
       <!-- Левая колонка -->
       <div class="col-left">
         <section class="card">
@@ -121,6 +122,9 @@
       </div>
     </main>
 
+    <!-- Мини-игры (содержимое строит games.js) -->
+    <main id="gamesGrid" class="bento-grid hidden"></main>
+
     <div id="toast" class="toast hidden"></div>
   </div>
 
@@ -137,6 +141,7 @@
 
   <script src="math_engine.js"></script>
   <script src="plot_engine.js"></script>
+  <script src="games.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

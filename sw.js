@@ -1,10 +1,11 @@
-const CACHE_NAME = "mathcalc-studio-pwa-v1";
+const CACHE_NAME = "mathcalc-studio-pwa-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./math_engine.js",
   "./plot_engine.js",
+  "./games.js",
   "./app.js",
   "./manifest.json",
   "./assets/icon-192.png",
